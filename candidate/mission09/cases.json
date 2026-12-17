@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "AC-SIM-001",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "normal_execution",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "engineering",
+        "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+        "concept_id": "engineering.fundamentals.system-modeling",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "simulate_discrete_first_order",
+        "adapter_id": "azworx.adapter.engineering.discrete_first_order.v0.1"
+      },
+      "initial_state": {
+        "x0": 0.0
+      },
+      "parameters": {
+        "a_coeff": 0.5,
+        "b_coeff": 0.5,
+        "c_coeff": 1.0,
+        "d_coeff": 0.0
+      },
+      "units": {
+        "x0": "unit:X",
+        "a_coeff": "1",
+        "b_coeff": "unit:X/unit:U",
+        "c_coeff": "unit:Y/unit:X",
+        "d_coeff": "unit:Y/unit:U",
+        "inputs": "unit:U",
+        "states": "unit:X",
+        "outputs": "unit:Y"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 0.0,
+        "rel_tol": 0.0
+      },
+      "limits": {
+        "max_steps": 5000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 5001,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "states",
+          "outputs"
+        ],
+        "sample_stride": 1,
+        "trace_encoding": "columnar"
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "trace": {
+        "encoding": "columnar",
+        "point_count": 5,
+        "sample_stride": 1,
+        "truncated": false,
+        "data": {
+          "states": [
+            0.0,
+            0.5,
+            0.75,
+            0.875,
+            0.9375
+          ],
+          "outputs": [
+            0.0,
+            0.5,
+            0.75,
+            0.875
+          ]
+        }
+      },
+      "summary": {
+        "final_state": 0.9375,
+        "steps_executed": 4
+      },
+      "error": null
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  {
+    "id": "AC-SIM-002",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "normal_execution",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "robotics",
+        "revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+        "concept_id": "robotics.fundamentals.virtual-robot-simulation",
+        "path": "concepts/virtual-robot-simulation/examples.py",
+        "symbol": "run_grid_simulation",
+        "adapter_id": "azworx.adapter.robotics.virtual_grid.v0.1"
+      },
+      "initial_state": {
+        "x": 0,
+        "y": 0,
+        "heading": "E"
+      },
+      "parameters": {
+        "width": 5,
+        "height": 5,
+        "obstacles": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "goal": [
+          2,
+          1
+        ]
+      },
+      "units": {
+        "x": "1",
+        "y": "1",
+        "width": "1",
+        "height": "1",
+        "collision_count": "1",
+        "steps_executed": "1"
+      },
+      "time_or_step": {
+        "mode": "event_action_sequence",
+        "actions": [
+          "FORWARD",
+          "TURN_LEFT",
+          "FORWARD",
+          "TURN_RIGHT",
+          "FORWARD",
+          "FORWARD"
+        ]
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 0.0,
+        "rel_tol": 0.0
+      },
+      "limits": {
+        "max_steps": 500,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 501,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "trajectory",
+          "final_state",
+          "collision_count",
+          "steps_executed",
+          "reached_goal",
+          "invariants_held"
+        ],
+        "sample_stride": 1,
+        "trace_encoding": "records"
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "summary": {
+        "final_state": [
+          2,
+          1,
+          "E"
+        ],
+        "collision_count": 1,
+        "steps_executed": 6,
+        "reached_goal": true
+      },
+      "trace": {
+        "encoding": "records",
+        "point_count": 7,
+        "sample_stride": 1,
+        "truncated": false,
+        "data": [
+          [
+            0,
+            0,
+            "E"
+          ],
+          [
+            0,
+            0,
+            "E"
+          ],
+          [
+            0,
+            0,
+            "N"
+          ],
+          [
+            0,
+            1,
+            "N"
+          ],
+          [
+            0,
+            1,
+            "E"
+          ],
+          [
+            1,
+            1,
+            "E"
+          ],
+          [
+            2,
+            1,
+            "E"
+          ]
+        ]
+      },
+      "invariants": [
+        {
+          "name": "grid_state_and_obstacle_invariants",
+          "kind": "boolean_invariant",
+          "value": true,
+          "unit": "1",
+          "threshold": true,
+          "passed": true
+        }
+      ],
+      "error": null
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  {
+    "id": "AC-SIM-003",
+    "contract_id": "simulation.run-spec.v0.1",
+    "category": "invalid_configuration",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "physics",
+        "revision": "main",
+        "concept_id": "physics.oscillations.simple-pendulum",
+        "path": "concepts/simple-pendulum/examples.py",
+        "symbol": "simulate_verlet_energy_drift",
+        "adapter_id": "azworx.adapter.physics.simple_pendulum_verlet.v0.1"
+      },
+      "initial_state": {
+        "theta_rad": 1.0,
+        "omega_rad_s": 0.0
+      },
+      "parameters": {
+        "length_m": 1.0,
+        "g_m_s2": 9.80665
+      },
+      "units": {
+        "theta_rad": "rad",
+        "omega_rad_s": "rad/s",
+        "length_m": "m",
+        "g_m_s2": "m/s^2",
+        "dt": "s",
+        "max_rel_dE": "1",
+        "final_rel_dE": "1"
+      },
+      "time_or_step": {
+        "mode": "fixed_dt",
+        "dt": 0.001,
+        "n_steps": true
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-08,
+        "rel_tol": 1e-06
+      },
+      "limits": {
+        "max_steps": 100000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 100001,
+        "timeout_ms": 5000
+      },
+      "output": {
+        "mode": "summary_only",
+        "requested_fields": [
+          "max_rel_dE",
+          "final_rel_dE"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected_error": {
+      "status": "invalid_input",
+      "code": "INVALID_RUN_SPEC"
+    }
+  },
+  {
+    "id": "AC-SIM-004",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "invalid_configuration",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "physics",
+        "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+        "concept_id": "physics.oscillations.simple-pendulum",
+        "path": "concepts/simple-pendulum/examples.py",
+        "symbol": "simulate_verlet_energy_drift",
+        "adapter_id": "azworx.adapter.physics.simple_pendulum_verlet.v0.1"
+      },
+      "initial_state": {
+        "theta_rad": 1.0,
+        "omega_rad_s": 0.0
+      },
+      "parameters": {
+        "length_m": 1.0,
+        "g_m_s2": 9.80665
+      },
+      "units": {
+        "theta_rad": "rad",
+        "omega_rad_s": "rad/s",
+        "length_m": "m",
+        "g_m_s2": "m/s^2",
+        "dt": "s",
+        "max_rel_dE": "1",
+        "final_rel_dE": "1"
+      },
+      "time_or_step": {
+        "mode": "fixed_dt",
+        "dt": 0.05,
+        "n_steps": 100
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-08,
+        "rel_tol": 0.001
+      },
+      "limits": {
+        "max_steps": 100000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 100001,
+        "timeout_ms": 5000
+      },
+      "output": {
+        "mode": "summary_only",
+        "requested_fields": [
+          "max_rel_dE",
+          "final_rel_dE"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected_error": {
+      "status": "invalid_input",
+      "code": "DOMAIN_CONSTRAINT_VIOLATION"
+    }
+  },
+  {
+    "id": "AC-SIM-005",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "boundary_conditions",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "energy",
+        "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+        "concept_id": "energy.fundamentals.energy-storage",
+        "path": "concepts/energy-storage/examples.py",
+        "symbol": "simulate_abstract_storage",
+        "adapter_id": "azworx.adapter.energy.abstract_storage.v0.1"
+      },
+      "initial_state": {
+        "initial_energy_j": 500.0
+      },
+      "parameters": {
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.8,
+        "discharge_efficiency": 0.8,
+        "self_discharge_rate": 0.1
+      },
+      "units": {
+        "initial_energy_j": "J",
+        "capacity_j": "J",
+        "charge_efficiency": "1",
+        "discharge_efficiency": "1",
+        "self_discharge_rate": "1",
+        "inputs": "J",
+        "state_history_j": "J",
+        "final_energy_j": "J",
+        "final_soc": "1",
+        "total_charge_in_j": "J",
+        "total_discharge_out_j": "J",
+        "total_self_discharge_loss_j": "J",
+        "total_charge_loss_j": "J",
+        "total_discharge_loss_j": "J",
+        "total_losses_j": "J",
+        "total_curtailed_charge_j": "J",
+        "total_unserved_discharge_j": "J",
+        "conservation_residual_j": "J"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs": [
+          1000.0,
+          0.0,
+          -2000.0
+        ]
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-12
+      },
+      "limits": {
+        "max_steps": 1000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 1001,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "state_history_j",
+          "final_energy_j",
+          "final_soc",
+          "total_charge_in_j",
+          "total_discharge_out_j",
+          "total_self_discharge_loss_j",
+          "total_charge_loss_j",
+          "total_discharge_loss_j",
+          "total_losses_j",
+          "total_curtailed_charge_j",
+          "total_unserved_discharge_j",
+          "conservation_residual_j"
+        ],
+        "sample_stride": 1,
+        "trace_encoding": "columnar"
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "trace": {
+        "encoding": "columnar",
+        "point_count": 4,
+        "sample_stride": 1,
+        "truncated": false,
+        "data": {
+          "state_history_j": [
+            500.0,
+            1000.0,
+            900.0,
+            0.0
+          ]
+        }
+      },
+      "summary": {
+        "final_energy_j": 0.0,
+        "final_soc": 0.0,
+        "total_charge_in_j": 687.5,
+        "total_discharge_out_j": 648.0,
+        "total_self_discharge_loss_j": 240.0,
+        "total_charge_loss_j": 137.5,
+        "total_discharge_loss_j": 162.0,
+        "total_losses_j": 539.5,
+        "total_curtailed_charge_j": 312.5,
+        "total_unserved_discharge_j": 1352.0
+      },
+      "invariants": [
+        {
+          "name": "energy_balance_conservation",
+          "kind": "conservation_residual",
+          "value": 0.0,
+          "unit": "J",
+          "threshold": 1e-12,
+          "passed": true
+        }
+      ],
+      "error": null
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "AC-SIM-006",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "zero_step_behavior",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "robotics",
+        "revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+        "concept_id": "robotics.fundamentals.virtual-robot-simulation",
+        "path": "concepts/virtual-robot-simulation/examples.py",
+        "symbol": "run_grid_simulation",
+        "adapter_id": "azworx.adapter.robotics.virtual_grid.v0.1"
+      },
+      "initial_state": {
+        "x": 2,
+        "y": 3,
+        "heading": "N"
+      },
+      "parameters": {
+        "width": 5,
+        "height": 5,
+        "obstacles": [
+          [
+            0,
+            0
+          ]
+        ],
+        "goal": [
+          2,
+          3
+        ]
+      },
+      "units": {
+        "x": "1",
+        "y": "1",
+        "width": "1",
+        "height": "1",
+        "collision_count": "1",
+        "steps_executed": "1"
+      },
+      "time_or_step": {
+        "mode": "event_action_sequence",
+        "actions": []
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 0.0,
+        "rel_tol": 0.0
+      },
+      "limits": {
+        "max_steps": 500,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 501,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "trajectory",
+          "final_state",
+          "collision_count",
+          "steps_executed",
+          "reached_goal",
+          "invariants_held"
+        ],
+        "sample_stride": 1,
+        "trace_encoding": "records"
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "summary": {
+        "final_state": [
+          2,
+          3,
+          "N"
+        ],
+        "collision_count": 0,
+        "steps_executed": 0,
+        "reached_goal": true
+      },
+      "trace": {
+        "encoding": "records",
+        "point_count": 1,
+        "sample_stride": 1,
+        "truncated": false,
+        "data": [
+          [
+            2,
+            3,
+            "N"
+          ]
+        ]
+      },
+      "diagnostics": {
+        "steps_executed": 0,
+        "zero_step_executed": true
+      },
+      "error": null
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  {
+    "id": "AC-SIM-007",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "zero_step_behavior",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "engineering",
+        "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+        "concept_id": "engineering.fundamentals.system-modeling",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "simulate_discrete_first_order",
+        "adapter_id": "azworx.adapter.engineering.discrete_first_order.v0.1"
+      },
+      "initial_state": {
+        "x0": 1.0
+      },
+      "parameters": {
+        "a_coeff": 0.5,
+        "b_coeff": 0.5,
+        "c_coeff": 1.0,
+        "d_coeff": 0.0
+      },
+      "units": {
+        "x0": "unit:X",
+        "a_coeff": "1",
+        "b_coeff": "unit:X/unit:U",
+        "c_coeff": "unit:Y/unit:X",
+        "d_coeff": "unit:Y/unit:U",
+        "inputs": "unit:U",
+        "states": "unit:X",
+        "outputs": "unit:Y"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs": []
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 0.0,
+        "rel_tol": 0.0
+      },
+      "limits": {
+        "max_steps": 5000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 5001,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "states",
+          "outputs"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected_error": {
+      "status": "invalid_input",
+      "code": "ZERO_STEP_UNSUPPORTED_BY_MODEL"
+    }
+  },
+  {
+    "id": "AC-SIM-008",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "deterministic_replay",
+    "input": {
+      "replay_count": 2,
+      "run_spec": {
+        "contract_id": "simulation.run-spec.v0.1",
+        "spec_version": "0.1.0",
+        "model": {
+          "repository": "robotics",
+          "revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+          "concept_id": "robotics.fundamentals.virtual-robot-simulation",
+          "path": "concepts/virtual-robot-simulation/examples.py",
+          "symbol": "run_grid_simulation",
+          "adapter_id": "azworx.adapter.robotics.virtual_grid.v0.1"
+        },
+        "initial_state": {
+          "x": 0,
+          "y": 0,
+          "heading": "E"
+        },
+        "parameters": {
+          "width": 5,
+          "height": 5,
+          "obstacles": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "goal": [
+            2,
+            1
+          ]
+        },
+        "units": {
+          "x": "1",
+          "y": "1",
+          "collision_count": "1",
+          "steps_executed": "1"
+        },
+        "time_or_step": {
+          "mode": "event_action_sequence",
+          "actions": [
+            "FORWARD",
+            "TURN_LEFT",
+            "FORWARD",
+            "TURN_RIGHT",
+            "FORWARD",
+            "FORWARD"
+          ]
+        },
+        "seed": null,
+        "tolerances": {
+          "abs_tol": 0.0,
+          "rel_tol": 0.0
+        },
+        "limits": {
+          "max_steps": 500,
+          "max_result_bytes": 1048576,
+          "max_trajectory_points": 501,
+          "timeout_ms": 2000
+        },
+        "output": {
+          "mode": "trace_and_summary",
+          "requested_fields": [
+            "trajectory",
+            "final_state",
+            "collision_count",
+            "steps_executed",
+            "reached_goal",
+            "invariants_held"
+          ],
+          "sample_stride": 1
+        },
+        "domain_extensions": {
+          "virtual_only": true
+        }
+      }
+    },
+    "expected": {
+      "scientific_payload_equal": true,
+      "expected_run_spec_sha256": "b55e762d4bbe9e393efc273d8f54cb4c20b1908de95286899e4397e1d0c32bad",
+      "required_identical_fields": [
+        "status",
+        "provenance.run_spec_sha256",
+        "summary",
+        "trace",
+        "invariants",
+        "diagnostics.steps_executed"
+      ],
+      "allowed_differing_fields": [
+        "run_id",
+        "diagnostics.elapsed_ms"
+      ]
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  {
+    "id": "AC-SIM-009",
+    "contract_id": "simulation.run-spec.v0.1",
+    "category": "nonfinite_inputs",
+    "input": {
+      "raw_json_fragment": "{\"initial_state\": {\"initial_energy_j\": NaN}, \"parameters\": {\"capacity_j\": Infinity}}",
+      "note": "Tested both as raw non-RFC-8259 JSON text and as Python API dict containing float('nan') / float('inf')."
+    },
+    "expected_error": {
+      "status": "invalid_input",
+      "code": "NONFINITE_VALUE_REJECTED"
+    }
+  },
+  {
+    "id": "AC-SIM-010",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "resource_limit_handling",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "energy",
+        "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+        "concept_id": "energy.fundamentals.energy-storage",
+        "path": "concepts/energy-storage/examples.py",
+        "symbol": "simulate_abstract_storage",
+        "adapter_id": "azworx.adapter.energy.abstract_storage.v0.1"
+      },
+      "initial_state": {
+        "initial_energy_j": 100.0
+      },
+      "parameters": {
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9,
+        "self_discharge_rate": 0.0
+      },
+      "units": {
+        "initial_energy_j": "J",
+        "capacity_j": "J",
+        "charge_efficiency": "1",
+        "discharge_efficiency": "1",
+        "self_discharge_rate": "1",
+        "inputs": "J",
+        "final_energy_j": "J"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs_generator_spec": {
+          "fill_value": 0.0,
+          "length": 1001
+        }
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-12
+      },
+      "limits": {
+        "max_steps": 1000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 1001,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "summary_only",
+        "requested_fields": [
+          "final_energy_j"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected_error": {
+      "status": "limit_exceeded",
+      "code": "STEP_LIMIT_EXCEEDED"
+    }
+  },
+  {
+    "id": "AC-SIM-011",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "result_size_constraints",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "engineering",
+        "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+        "concept_id": "engineering.fundamentals.system-modeling",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "simulate_discrete_first_order",
+        "adapter_id": "azworx.adapter.engineering.discrete_first_order.v0.1"
+      },
+      "initial_state": {
+        "x0": 0.0
+      },
+      "parameters": {
+        "a_coeff": 0.5,
+        "b_coeff": 0.5,
+        "c_coeff": 1.0,
+        "d_coeff": 0.0
+      },
+      "units": {
+        "x0": "unit:X",
+        "a_coeff": "1",
+        "b_coeff": "unit:X/unit:U",
+        "c_coeff": "unit:Y/unit:X",
+        "d_coeff": "unit:Y/unit:U",
+        "inputs": "unit:U",
+        "states": "unit:X",
+        "outputs": "unit:Y"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs_generator_spec": {
+          "fill_value": 1.0,
+          "length": 5000
+        }
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-12
+      },
+      "limits": {
+        "max_steps": 5000,
+        "max_result_bytes": 2048,
+        "max_trajectory_points": 5001,
+        "timeout_ms": 5000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "states",
+          "outputs"
+        ],
+        "sample_stride": 1,
+        "trace_encoding": "columnar"
+      }
+    },
+    "expected_error": {
+      "status": "limit_exceeded",
+      "code": "RESULT_SIZE_LIMIT_EXCEEDED"
+    }
+  },
+  {
+    "id": "AC-SIM-012",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "analytical_comparison",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "engineering",
+        "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+        "concept_id": "engineering.fundamentals.system-modeling",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "simulate_discrete_first_order",
+        "adapter_id": "azworx.adapter.engineering.discrete_first_order.v0.1"
+      },
+      "initial_state": {
+        "x0": 1.0
+      },
+      "parameters": {
+        "a_coeff": 0.7788007830714049,
+        "b_coeff": 0.6635976507857854,
+        "c_coeff": 1.0,
+        "d_coeff": 0.0
+      },
+      "units": {
+        "x0": "unit:X",
+        "a_coeff": "1",
+        "b_coeff": "unit:X/unit:U",
+        "c_coeff": "unit:Y/unit:X",
+        "d_coeff": "unit:Y/unit:U",
+        "inputs": "unit:U",
+        "states": "unit:X",
+        "outputs": "unit:Y",
+        "dt": "s"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs": [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "dt": 0.5
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-12
+      },
+      "limits": {
+        "max_steps": 5000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 5001,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "states",
+          "outputs"
+        ],
+        "sample_stride": 1,
+        "trace_encoding": "columnar"
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "trace": {
+        "encoding": "columnar",
+        "point_count": 5,
+        "sample_stride": 1,
+        "truncated": false,
+        "data": {
+          "states": [
+            1.0,
+            2.1059960846429755,
+            2.967346701436833,
+            3.6381672362949264,
+            4.160602794142789
+          ],
+          "outputs": [
+            1.0,
+            2.1059960846429755,
+            2.967346701436833,
+            3.6381672362949264
+          ]
+        }
+      },
+      "error": null
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "AC-SIM-013",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "numerical_tolerance",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "energy",
+        "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+        "concept_id": "energy.fundamentals.energy-storage",
+        "path": "concepts/energy-storage/examples.py",
+        "symbol": "simulate_abstract_storage",
+        "adapter_id": "azworx.adapter.energy.abstract_storage.v0.1"
+      },
+      "initial_state": {
+        "initial_energy_j": 400.0
+      },
+      "parameters": {
+        "capacity_j": 1000.0,
+        "charge_efficiency": 0.8,
+        "discharge_efficiency": 0.8,
+        "self_discharge_rate": 0.0
+      },
+      "units": {
+        "initial_energy_j": "J",
+        "capacity_j": "J",
+        "charge_efficiency": "1",
+        "discharge_efficiency": "1",
+        "self_discharge_rate": "1",
+        "inputs": "J",
+        "final_energy_j": "J",
+        "final_soc": "1",
+        "total_losses_j": "J",
+        "conservation_residual_j": "J"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs": [
+          250.0,
+          -160.0
+        ]
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-09
+      },
+      "limits": {
+        "max_steps": 100,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 101,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "summary_only",
+        "requested_fields": [
+          "final_energy_j",
+          "final_soc",
+          "total_losses_j",
+          "conservation_residual_j"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "summary": {
+        "final_energy_j": 400.0,
+        "final_soc": 0.4,
+        "total_losses_j": 90.0
+      },
+      "invariants": [
+        {
+          "name": "energy_balance_conservation",
+          "kind": "conservation_residual",
+          "value": 0.0,
+          "unit": "J",
+          "threshold": 1e-12,
+          "passed": true
+        }
+      ],
+      "error": null
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-09
+  },
+  {
+    "id": "AC-SIM-014",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "invariant_diagnostics",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "physics",
+        "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+        "concept_id": "physics.oscillations.simple-pendulum",
+        "path": "concepts/simple-pendulum/examples.py",
+        "symbol": "simulate_verlet_energy_drift",
+        "adapter_id": "azworx.adapter.physics.simple_pendulum_verlet.v0.1"
+      },
+      "initial_state": {
+        "theta_rad": 1.0471975511965976,
+        "omega_rad_s": 0.0
+      },
+      "parameters": {
+        "length_m": 1.0,
+        "g_m_s2": 9.80665
+      },
+      "units": {
+        "theta_rad": "rad",
+        "omega_rad_s": "rad/s",
+        "length_m": "m",
+        "g_m_s2": "m/s^2",
+        "dt": "s",
+        "max_rel_dE": "1",
+        "final_rel_dE": "1"
+      },
+      "time_or_step": {
+        "mode": "fixed_dt",
+        "dt": 0.001,
+        "n_steps": 21532
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-08,
+        "rel_tol": 0.02
+      },
+      "limits": {
+        "max_steps": 100000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 100001,
+        "timeout_ms": 5000
+      },
+      "output": {
+        "mode": "summary_only",
+        "requested_fields": [
+          "max_rel_dE",
+          "final_rel_dE"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "summary": {
+        "max_rel_dE": 2.247357291667e-06
+      },
+      "invariant_properties": {
+        "final_rel_dE_leq_max_rel_dE": true,
+        "max_rel_dE_strictly_bounded_below": 1e-05
+      },
+      "invariants": [
+        {
+          "name": "symplectic_relative_energy_drift",
+          "kind": "conservation_residual",
+          "unit": "1",
+          "threshold": 1e-05,
+          "passed": true
+        }
+      ],
+      "error": null
+    },
+    "abs_tol": 1e-08,
+    "rel_tol": 0.02
+  },
+  {
+    "id": "AC-SIM-015",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "model_provenance",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "physics",
+        "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+        "concept_id": "physics.oscillations.simple-pendulum",
+        "path": "concepts/simple-pendulum/examples.py",
+        "symbol": "simulate_verlet_energy_drift",
+        "adapter_id": "azworx.adapter.physics.simple_pendulum_verlet.v0.1"
+      },
+      "initial_state": {
+        "theta_rad": 1.0471975511965976,
+        "omega_rad_s": 0.0
+      },
+      "parameters": {
+        "length_m": 1.0,
+        "g_m_s2": 9.80665
+      },
+      "units": {
+        "theta_rad": "rad",
+        "omega_rad_s": "rad/s",
+        "length_m": "m",
+        "g_m_s2": "m/s^2",
+        "dt": "s",
+        "max_rel_dE": "1",
+        "final_rel_dE": "1"
+      },
+      "time_or_step": {
+        "mode": "fixed_dt",
+        "dt": 0.001,
+        "n_steps": 21532
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-08,
+        "rel_tol": 0.001
+      },
+      "limits": {
+        "max_steps": 100000,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 100001,
+        "timeout_ms": 5000
+      },
+      "output": {
+        "mode": "summary_only",
+        "requested_fields": [
+          "max_rel_dE",
+          "final_rel_dE"
+        ],
+        "sample_stride": 1
+      },
+      "domain_extensions": {
+        "dimensionless_step_limit": 0.1
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "provenance": {
+        "model": {
+          "repository": "physics",
+          "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+          "concept_id": "physics.oscillations.simple-pendulum",
+          "path": "concepts/simple-pendulum/examples.py",
+          "symbol": "simulate_verlet_energy_drift",
+          "adapter_id": "azworx.adapter.physics.simple_pendulum_verlet.v0.1"
+        },
+        "run_spec_sha256": "4ea6998ce80ecb1e79f921dc037e533a8c0bbc95c22ec53d4ffb1f8d8f56aa5e",
+        "validation_level": "L0",
+        "license": "NOASSERTION",
+        "environment_required_keys": [
+          "python_version",
+          "platform",
+          "ieee754_format",
+          "deterministic_replay_scope"
+        ]
+      }
+    }
+  },
+  {
+    "id": "AC-SIM-016",
+    "contract_id": "simulation.run-result.v0.1",
+    "category": "resource_limit_handling",
+    "input": {
+      "contract_id": "simulation.run-spec.v0.1",
+      "spec_version": "0.1.0",
+      "model": {
+        "repository": "engineering",
+        "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+        "concept_id": "engineering.fundamentals.system-modeling",
+        "path": "concepts/system-modeling/examples.py",
+        "symbol": "simulate_discrete_first_order",
+        "adapter_id": "azworx.adapter.engineering.discrete_first_order.v0.1"
+      },
+      "initial_state": {
+        "x0": 1.0
+      },
+      "parameters": {
+        "a_coeff": 10.0,
+        "b_coeff": 0.0,
+        "c_coeff": 1.0,
+        "d_coeff": 0.0
+      },
+      "units": {
+        "x0": "unit:X",
+        "a_coeff": "1",
+        "b_coeff": "unit:X/unit:U",
+        "c_coeff": "unit:Y/unit:X",
+        "d_coeff": "unit:Y/unit:U",
+        "inputs": "unit:U",
+        "states": "unit:X",
+        "outputs": "unit:Y"
+      },
+      "time_or_step": {
+        "mode": "input_sequence",
+        "inputs_generator_spec": {
+          "fill_value": 0.0,
+          "length": 400
+        }
+      },
+      "seed": null,
+      "tolerances": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-12
+      },
+      "limits": {
+        "max_steps": 500,
+        "max_result_bytes": 1048576,
+        "max_trajectory_points": 501,
+        "timeout_ms": 2000
+      },
+      "output": {
+        "mode": "trace_and_summary",
+        "requested_fields": [
+          "states",
+          "outputs"
+        ],
+        "sample_stride": 1
+      }
+    },
+    "expected_error": {
+      "status": "numerical_error",
+      "code": "NUMERICAL_OVERFLOW"
+    }
+  }
+]

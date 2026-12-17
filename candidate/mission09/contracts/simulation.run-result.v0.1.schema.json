@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.github.io/schemas/proposed/simulation.run-result.v0.1.schema.json",
+  "title": "Proposed Simulation Run Result v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "result_version",
+    "run_id",
+    "status",
+    "provenance",
+    "units",
+    "summary",
+    "trace",
+    "invariants",
+    "diagnostics",
+    "warnings",
+    "error"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "simulation.run-result.v0.1"
+    },
+    "result_version": {
+      "const": "0.1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "completed_with_warnings",
+        "invalid_input",
+        "limit_exceeded",
+        "numerical_error",
+        "cancelled",
+        "adapter_error"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "run_spec_sha256",
+        "validation_level",
+        "license",
+        "environment"
+      ],
+      "properties": {
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "revision",
+            "concept_id",
+            "path",
+            "symbol",
+            "adapter_id"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "concept_id": {
+              "type": "string",
+              "minLength": 3
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "symbol": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "adapter_id": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        },
+        "run_spec_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "validation_level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "python_version",
+            "platform",
+            "ieee754_format",
+            "deterministic_replay_scope"
+          ],
+          "properties": {
+            "python_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ieee754_format": {
+              "const": "binary64"
+            },
+            "deterministic_replay_scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "summary": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "trace": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "encoding",
+        "point_count",
+        "sample_stride",
+        "truncated",
+        "data"
+      ],
+      "properties": {
+        "encoding": {
+          "enum": [
+            "columnar",
+            "records"
+          ]
+        },
+        "point_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100001
+        },
+        "sample_stride": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "truncated": {
+          "const": false
+        },
+        "data": {
+          "type": [
+            "object",
+            "array"
+          ]
+        }
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "value",
+          "unit",
+          "threshold",
+          "passed"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "conservation_residual",
+              "boolean_invariant",
+              "bound_check"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "threshold": {
+            "type": [
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "steps_executed",
+        "zero_step_executed",
+        "seed_used",
+        "result_bytes_utf8",
+        "elapsed_ms",
+        "failed_step"
+      ],
+      "properties": {
+        "steps_executed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "zero_step_executed": {
+          "type": "boolean"
+        },
+        "seed_used": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "result_bytes_utf8": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "elapsed_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "failed_step": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "step"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "step": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "error": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "field_path",
+        "retryable",
+        "guidance"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "guidance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "domain_extensions": {
+      "type": "object"
+    }
+  }
+}

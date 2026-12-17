@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.github.io/schemas/proposed/simulation.run-spec.v0.1.schema.json",
+  "title": "Proposed Simulation Run Specification v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "spec_version",
+    "model",
+    "initial_state",
+    "parameters",
+    "units",
+    "time_or_step",
+    "seed",
+    "tolerances",
+    "limits",
+    "output"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "simulation.run-spec.v0.1"
+    },
+    "spec_version": {
+      "const": "0.1.0"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "concept_id",
+        "path",
+        "symbol",
+        "adapter_id"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+        },
+        "adapter_id": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "initial_state": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "time_or_step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "dt",
+            "n_steps"
+          ],
+          "properties": {
+            "mode": {
+              "const": "fixed_dt"
+            },
+            "dt": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "n_steps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "inputs"
+          ],
+          "properties": {
+            "mode": {
+              "const": "input_sequence"
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 100000
+            },
+            "dt": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "actions"
+          ],
+          "properties": {
+            "mode": {
+              "const": "event_action_sequence"
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "maxItems": 100000
+            }
+          }
+        }
+      ]
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "rng_policy": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "abs_tol",
+        "rel_tol"
+      ],
+      "properties": {
+        "abs_tol": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rel_tol": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_steps",
+        "max_result_bytes",
+        "max_trajectory_points",
+        "timeout_ms"
+      ],
+      "properties": {
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "max_result_bytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 10485760
+        },
+        "max_trajectory_points": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100001
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 30000
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "requested_fields",
+        "sample_stride"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "summary_only",
+            "trace_only",
+            "trace_and_summary"
+          ]
+        },
+        "requested_fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sample_stride": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trace_encoding": {
+          "enum": [
+            "columnar",
+            "records"
+          ]
+        }
+      }
+    },
+    "domain_extensions": {
+      "type": "object"
+    }
+  }
+}
