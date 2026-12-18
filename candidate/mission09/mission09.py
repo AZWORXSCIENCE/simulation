@@ -1,6 +1,7 @@
 """Bounded deterministic simulation adapter; trusted bindings supplied by host."""
 from support import *
 import copy,platform,sys,time,uuid
+from resource_worker import bounded_call
 
 # These are exact approved model identities, not dynamic import instructions.
 PINS={
@@ -47,7 +48,10 @@ def run(raw,bindings):
         else:
             require(st['omega_rad_s']==0,'DOMAIN_CONSTRAINT_VIOLATION')
             kw={'length_m':p['length_m'],'g':p['g_m_s2'],'theta0_rad':st['theta_rad'],'dt':t['dt'],'n_steps':n}
-        try: result=bindings[sym](**kw)
+        try: result=bounded_call(bindings[sym],kw,timeout_s=lim["timeout_ms"]/1000-(time.monotonic()-start))
+        except ContractError as exc:
+            if exc.code=="NUMERICAL_OVERFLOW":return failure("numerical_error",exc.code)
+            raise
         except (ValueError,TypeError,OverflowError) as e:
             if 'overflow' in str(e).lower() or isinstance(e,OverflowError):return failure('numerical_error','NUMERICAL_OVERFLOW')
             return failure('invalid_input','DOMAIN_CONSTRAINT_VIOLATION')
