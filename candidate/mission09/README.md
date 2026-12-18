@@ -10,8 +10,11 @@ Use Python 3.12+; install the same structural validator dependencies as Core. Se
 
 ## Limits
 
-Host must inject trusted allowlisted callables. No arbitrary source loading at runtime. Model-specific bounds are enforced before calls and output/elapsed checks afterward. Hard OS process timeout and memory isolation remain pending; invalid pre-envelope input returns a small error object. Sampling stride >1 and stochastic adapters not implemented.
+Host must inject trusted allowlisted callables. No arbitrary source loading at runtime. Model-specific bounds are enforced before calls and output/elapsed checks afterward. The trusted model call runs in a Linux worker with a 256 MiB address-space ceiling and parent-enforced wall deadline; invalid pre-envelope input returns a small error object. Sampling stride >1 and stochastic adapters not implemented.
 
 Cross-lane artifact references remain versioned; validation producer status PASS/FAIL/SKIP/ERROR/NOT_RUN is accepted by Benchmark reference schema, while benchmark execution status is separate. Raw artifact SHA-256 differs from benchmark canonical self-hash (exclude digest field before computing). Human rights/scientific clearance remains pending. Do not deploy or release. Prior domain and Core source is unchanged.
 
 AI assistance: Gemini research inputs; ChatGPT authored implementation and tests, corrected fixture adaptation to preserve required fields, and executed local tests. No external source text copied. No license grant.
+
+## Bounded-worker follow-up
+Linux trusted-callable worker now uses OS address-space and output file ceilings plus a parent-enforced wall deadline with kill and reap. Tests execute real timeout, memory allocation rejection and output rejection. This is not an untrusted-code sandbox, a descendant-process isolation guarantee, or measured peak RSS.
