@@ -1,0 +1,18 @@
+{
+  "engineering/concepts/system-modeling/examples.py": {
+    "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+    "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+  },
+  "physics/concepts/simple-pendulum/examples.py": {
+    "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+    "sha256": "62128fe47b7ce4d8913c10bf4117ee7fd12faf9214341f731aad95f92c93ec23"
+  },
+  "robotics/concepts/virtual-robot-simulation/examples.py": {
+    "revision": "0a743fa32c700e8148338225b2bcb9d3cd883450",
+    "sha256": "e9148f030b20fbb5bb1985fcebb254ce5efb15a64f51cd02e3fa55a05e062ad7"
+  },
+  "energy/concepts/energy-storage/examples.py": {
+    "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+    "sha256": "31f8f2dd44bdcb5caec09b159700014da2c011bae319fab25d2066de6006efd2"
+  }
+}

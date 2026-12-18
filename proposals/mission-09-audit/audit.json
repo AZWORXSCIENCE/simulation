@@ -1,0 +1,138 @@
+{
+  "archive_sha256": "907f292d80438478b54bf930e28fe878ecbd2afe1f72a3874ba997edbe110b43",
+  "files": {
+    "ACCEPTANCE_CASES.json": "ab4ff44a25268a0dcfd8534c74b33cf0bef32dbd2894fc258370cefc78ad0d0a",
+    "CONTRACT_PROPOSAL.json": "c1bb514d9c7a0eb5de48e7d02e68866f10ad71ae497e80a9eda1a1bc977802c0",
+    "IMPLEMENTATION_HANDOFF.md": "d939fac600ba497e558fce35d3d58c0756c3776a86fe75f588d8a0b969942a1e",
+    "MANIFEST.json": "cf90cb727800e026663777b47942a70cddca48cdb98f5705d4dc69c7f1d07515",
+    "REFERENCES.bib": "f43380be7658589c3aaa1ba02234a176b37a751794491ebc2c11dc40d5acb1be",
+    "RESEARCH_REPORT.md": "e0333cff88ae3b84f7ea6e330122d648f70cb5d0a4096400e93dc1ec2fa3b4a7",
+    "REUSE_MATRIX.json": "1e2ec1cb849b36245825446013e9e751899b8b08bf83f1810d89d7a07b001e79",
+    "RISK_REGISTER.md": "bd9054838987ed359e87e48a585de9a404b762a12f88f81fb42622833205f18e",
+    "SOURCE_REGISTRY.json": "8e49bdbbfd707bdf9f70e68c5881f7c0391add8edd232523b8aa857007693ae6"
+  },
+  "cases_NOT_RUN": 16,
+  "source_registry_entries": 32,
+  "bibtex_key_parity": true,
+  "missing_case_source_keys": {},
+  "schema_checks": [
+    {
+      "contract": "simulation.run-spec.v0.1",
+      "status": "EXAMPLE_NOT_TESTED",
+      "errors": []
+    },
+    {
+      "contract": "simulation.run-result.v0.1",
+      "status": "EXAMPLE_NOT_TESTED",
+      "errors": []
+    }
+  ],
+  "domain_probes": [
+    {
+      "id": "AC-SIM-001 domain trace only",
+      "actual": {
+        "states": [
+          0,
+          0.5,
+          0.75,
+          0.875,
+          0.9375
+        ],
+        "outputs": [
+          0,
+          0.5,
+          0.75,
+          0.875
+        ]
+      },
+      "expected": {
+        "states": [
+          0,
+          0.5,
+          0.75,
+          0.875,
+          0.9375
+        ],
+        "outputs": [
+          0,
+          0.5,
+          0.75,
+          0.875
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "AC-SIM-002 domain summary only",
+      "actual": {
+        "final_state": [
+          2,
+          1,
+          "E"
+        ],
+        "collision_count": 1,
+        "steps_executed": 6,
+        "reached_goal": true
+      },
+      "expected": {
+        "final_state": [
+          2,
+          1,
+          "E"
+        ],
+        "collision_count": 1,
+        "steps_executed": 6,
+        "reached_goal": true
+      },
+      "pass": true
+    },
+    {
+      "id": "AC-SIM-005 trace only",
+      "actual": [
+        500,
+        1000,
+        900,
+        0
+      ],
+      "expected": [
+        500,
+        1000,
+        900,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "id": "AC-SIM-013 energy/residual only",
+      "actual": {
+        "final_energy_j": 400,
+        "final_soc": 0.4,
+        "total_losses_j": 90,
+        "conservation_residual_j": 0
+      },
+      "expected": {
+        "final_energy_j": 400,
+        "final_soc": 0.4,
+        "total_losses_j": 90,
+        "conservation_residual_j": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "AC-SIM-014 bound only",
+      "actual": {
+        "max_rel_dE": 0.000002247357385076754,
+        "final_rel_dE": 1.5597523272958828e-12
+      },
+      "expected": {
+        "bound": 0.00001
+      },
+      "pass": true
+    }
+  ],
+  "repository": "simulation",
+  "baseline": "1e3544ca7a4b89b2b8e0cd009edadd05a9004658",
+  "status": "reserved",
+  "validation_level": "L0",
+  "license": "NOASSERTION"
+}
